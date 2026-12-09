@@ -1,4 +1,4 @@
-// Local defaults (demo mode, API on the same origin). On Render, scripts/build-config.js overwrites this file from env vars.
+// Local defaults (demo mode, API on the same origin). On Vercel, scripts/build-config.js overwrites this file from env vars.
 window.UNIFIND_CONFIG = {
   apiBase: '',
   authMode: 'fake',

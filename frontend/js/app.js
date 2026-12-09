@@ -25,7 +25,7 @@ async function api(path, { method = 'GET', body } = {}) {
       body: body && JSON.stringify(body),
     });
   } catch {
-    throw Object.assign(new ApiError('UniFind is not responding. If it was idle it takes about a minute to start, so try again shortly.'), { status: 0 });
+    throw Object.assign(new ApiError('UniFind is not responding. Check your connection and try again.'), { status: 0 });
   }
   const data = await res.json().catch(() => ({}));
   if (res.ok) return data;
