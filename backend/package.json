@@ -11,8 +11,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test \"test/**/*.test.js\"",
-    "retry-notifications": "node src/scripts/retryNotifications.js"
+    "test": "node --test \"test/**/*.test.js\""
   },
   "license": "MIT",
   "dependencies": {

@@ -139,7 +139,7 @@ Run `npm test` in `backend/`. It uses Node's built-in test runner, and the test 
 | ST-08 | An `imageUrl` from another site or another Cloudinary account returns 400 |
 | I-3, I-4, C-02 | Matching rules, OneSignal failures and timeouts, and missing environment variables |
 
-These tests use stand-ins for Firebase, Cloudinary and OneSignal. The checks in Worksheets A and C still need a manual run once the real accounts exist.
+These tests use stand-ins for Firebase, Cloudinary and OneSignal. The checks against the real services and the live site (LA3 Worksheets A and C) were run by hand on Nov 24, 2026, and all of them passed.
 
 ## Privacy (Data Privacy Act of 2012)
 
