@@ -39,7 +39,12 @@ async function api(path, { method = 'GET', body } = {}) {
 }
 
 // ---------- UI helpers ----------
+// Browser tab title for each view; the item view adds the item's name once it loads.
+const VIEW_TITLES = { browse: 'The board', report: 'Report an item', posted: 'Posted', mine: 'Your reports', item: 'Report' };
+const setTitle = (name) => (document.title = name ? `${name} · UniFind` : 'UniFind, campus lost and found');
+
 function show(view) {
+  setTitle(VIEW_TITLES[view]);
   $$('[data-view]').forEach((s) => (s.hidden = s.dataset.view !== view));
   $$('#nav [data-route]').forEach((a) => a.setAttribute('aria-current', a.dataset.route === view ? 'page' : 'false'));
   $('#nav').hidden = view === 'signin';
@@ -94,7 +99,7 @@ function renderReport() {
     form.reset();
     form.date.value = today();
     resetPhoto();
-    $('#descCount').textContent = '0 / 500';
+    updateDescCount();
     form.dataset.ready = '1';
   }
   form.date.max = today();
@@ -146,6 +151,7 @@ async function renderItem(id) {
   loading(true);
   try {
     const item = await api(`/api/items/${encodeURIComponent(id)}`);
+    setTitle(item.title);
     box.innerHTML = `<div class="row g-4 g-lg-5">
       <div class="col-md-6">${item.imageUrl ? `<img class="item-photo" src="${esc(thumb(item.imageUrl, 'c_limit,w_1000'))}" alt="Photo of ${esc(item.title)}">` : '<div class="item-nophoto" role="img" aria-label="No photo"></div>'}</div>
       <div class="col-md-6">
@@ -157,7 +163,7 @@ async function renderItem(id) {
           ${item.location ? `<dt>Where</dt><dd>${esc(item.location)}</dd>` : ''}
           <dt>Report</dt><dd>${esc(item.itemId)}</dd>
         </dl>
-        ${item.description ? `<p style="white-space: pre-line; max-width: 34em">${esc(item.description)}</p>` : ''}
+        ${item.description ? `<p class="item-desc">${esc(item.description)}</p>` : ''}
         <p class="small muted" ${item.isMine ? 'hidden' : ''}>${item.type === 'found' ? 'Is this yours? Bring proof that it is yours to the campus lost and found office.' : 'Found this? Turn it in at the campus lost and found office, then post it as found.'}</p>
       </div></div>`;
   } catch (err) {
@@ -222,7 +228,13 @@ $('#photo').addEventListener('change', async (e) => {
 });
 $('#photoClear').addEventListener('click', () => resetPhoto());
 
-$('#description').addEventListener('input', (e) => ($('#descCount').textContent = `${e.target.value.length} / 500`));
+// Character counter; turns red in the last 50 characters before the 500 limit.
+function updateDescCount() {
+  const n = $('#description').value.length;
+  $('#descCount').textContent = `${n} / 500`;
+  $('#descCount').classList.toggle('near-limit', n >= 450);
+}
+$('#description').addEventListener('input', updateDescCount);
 
 function showFieldErrors(fields = {}) {
   const form = $('#reportForm');
