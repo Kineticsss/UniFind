@@ -6,7 +6,8 @@ const cfg = window.UNIFIND_CONFIG;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const today = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in the user's time zone
+// YYYY-MM-DD in Philippine time, the same day the API checks dates against.
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
 const fmtDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
 let categories = [];
@@ -316,7 +317,7 @@ async function start() {
   try {
     ({ categories } = await (await fetch(`${cfg.apiBase}/api/categories`)).json());
   } catch {
-    signinError('UniFind is not responding. If it was idle it takes about a minute to start. Refresh the page to try again.');
+    signinError('UniFind is not responding. Check your connection, then refresh the page to try again.');
   }
   const options = categories.map((c) => `<option value="${esc(c.slug)}">${esc(c.label)}</option>`).join('');
   $('#category').insertAdjacentHTML('beforeend', options);
