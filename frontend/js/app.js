@@ -6,7 +6,6 @@ const cfg = window.UNIFIND_CONFIG;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-// YYYY-MM-DD in Philippine time, the same day the API checks dates against.
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
 const fmtDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
@@ -39,7 +38,6 @@ async function api(path, { method = 'GET', body } = {}) {
 }
 
 // ---------- UI helpers ----------
-// Browser tab title for each view; the item view adds the item's name once it loads.
 const VIEW_TITLES = { browse: 'The board', report: 'Report an item', posted: 'Posted', mine: 'Your reports', item: 'Report' };
 const setTitle = (name) => (document.title = name ? `${name} · UniFind` : 'UniFind, campus lost and found');
 
@@ -228,7 +226,6 @@ $('#photo').addEventListener('change', async (e) => {
 });
 $('#photoClear').addEventListener('click', () => resetPhoto());
 
-// Character counter; turns red in the last 50 characters before the 500 limit.
 function updateDescCount() {
   const n = $('#description').value.length;
   $('#descCount').textContent = `${n} / 500`;
